@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schedule Factions — changelog</title>
+<meta name="claude:search" content="Journal des versions d'un mod multijoueur pour le jeu Schedule I : clans rivaux, territoires, téléphone, voix et PvP. On filtre par type de changement (ajouté, modifié, corrigé, supprimé), on cherche un mot et on copie le tout en texte. Style sombre de téléphone de jeu, avec un graphique des changements par version. Aussi appelé patch notes ou notes de version.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday : notes de version d'un mod, envoyées à un pote
+   IDEA l'écran du téléphone du jeu : panneaux gris, en-têtes colorés comme les applis
+   PICTURE l'historique des patchs : une colonne par version, empilée par type de changement
+   COLOUR gris téléphone #2c2c2e, encre claire ; vert ajouté, bleu modifié, ambre corrigé, rouge supprimé
+   TYPE Open Sans 800 (police du jeu) + Open Sans
+   LAYOUT titre et chiffres en haut, graphique pleine largeur, filtres, puis versions de la plus récente à la plus ancienne */
+:root{color-scheme:dark;--bg:#232325;--panel:#323234;--panel2:#3c3c3f;--ink:#ececee;--dim:#a2a2a8;--line:#4a4a4e;--add:#30a46c;--mod:#5b8def;--fix:#f5a524;--del:#e5484d;--head:#8e4fc6}
+:root[data-theme=light]{color-scheme:light;--bg:#ececef;--panel:#ffffff;--panel2:#f4f4f6;--ink:#1c1c1e;--dim:#5e5e66;--line:#d6d6dc;--add:#1f8a57;--mod:#3a6fd8;--fix:#b9770e;--del:#c9363b;--head:#7a3fb2}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#ececef;--panel:#ffffff;--panel2:#f4f4f6;--ink:#1c1c1e;--dim:#5e5e66;--line:#d6d6dc;--add:#1f8a57;--mod:#3a6fd8;--fix:#b9770e;--del:#c9363b;--head:#7a3fb2}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--head);color:#fff}
+.top h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.top p{margin:0;max-width:66ch;color:#f1e9f8;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:24px}
+.kpi{background:rgba(0,0,0,.22);border-radius:14px;padding:12px 16px}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:#efe4f7}
+.chart{background:var(--panel);border-radius:18px;padding:20px 20px 12px;margin-top:-28px;position:relative}
+.chart h2{font-size:20px;margin:0 0 4px;font-weight:700}
+.chart .sub{color:var(--dim);font-size:14px;margin:0 0 14px}
+.cols{display:flex;align-items:flex-end;gap:4px;height:210px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;cursor:pointer;border-radius:6px 6px 0 0;overflow:hidden;background:transparent}
+.col:hover,.col:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.col i{display:block;width:100%}
+.ticks{display:flex;gap:4px;margin-top:6px}
+.ticks span{flex:1;text-align:center;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:var(--dim)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 6px}
+.chip{font:600 15px "Open Sans",sans-serif;border:0;border-radius:999px;padding:0 16px;min-height:44px;background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,input:focus-visible,.copy:focus-visible{outline:2px solid var(--mod);outline-offset:2px}
+.tools input{flex:1 1 220px;min-height:44px;font:16px "Open Sans",sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px}
+.copy{font:700 15px "Open Sans",sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--head);color:#fff;cursor:pointer}
+.count{color:var(--dim);font-size:14px;margin:4px 0 0}
+.ver{background:var(--panel);border-radius:18px;margin-top:16px;overflow:hidden}
+.ver header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:16px 20px;background:var(--panel2)}
+.ver h3{margin:0;font-size:22px;font-weight:800;white-space:nowrap}
+.ver .tag{font-size:14px;color:var(--dim)}
+.ver .now{font-size:13px;font-weight:700;background:var(--add);color:#fff;border-radius:999px;padding:1px 10px}
+.ver ul{list-style:none;margin:0;padding:8px 20px 14px}
+.ver li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.ver li:first-child{border-top:0}
+.t{font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;align-self:start;text-align:center;color:#fff;white-space:nowrap}
+.t.add{background:var(--add)}.t.mod{background:var(--mod)}.t.fix{background:var(--fix);color:#231a00}.t.del{background:var(--del)}
+.empty{color:var(--dim);padding:24px 0}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:600px){.ver li{grid-template-columns:minmax(0,1fr);gap:4px}.t{justify-self:start}.cols{height:160px}}
+</style>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <h1>Schedule Factions, tout ce qui a changé</h1>
+    <p>Mod multijoueur pour Schedule I : jusqu'à 8 joueurs, clans rivaux, guerre de territoires, téléphone et voix intégrés, PvP. Mode à part, sans l'histoire du jeu. Du plus récent au plus ancien.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="chart">
+      <h2>Changements par version</h2>
+      <p class="sub">Clique une colonne pour aller à la version.</p>
+      <div class="cols" id="cols"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="tools">
+      <button class="chip" data-f="all" aria-pressed="true">Tout</button>
+      <button class="chip" data-f="add" aria-pressed="false">Ajouté</button>
+      <button class="chip" data-f="mod" aria-pressed="false">Modifié</button>
+      <button class="chip" data-f="fix" aria-pressed="false">Corrigé</button>
+      <button class="chip" data-f="del" aria-pressed="false">Supprimé</button>
+      <input id="q" type="search" placeholder="Chercher (talkie, dealer, base…)" aria-label="Chercher dans le changelog">
+      <button class="copy" id="copy">Copier en texte</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="list"></div>
+    <footer class="band" style="padding-inline:0">Pictogrammes des applis : game-icons.net (CC BY 3.0). Mod non officiel, il faut posséder Schedule I sur Steam.</footer>
+  </div>
+</section>
+<script>
+{
+const T={add:"Ajouté",mod:"Modifié",fix:"Corrigé",del:"Supprimé"};
+const V=[
+["0.40.2","Applis après un rechargement",[
+["fix","Téléphone : les applis du mod restaient vides quand on rechargeait une sauvegarde sans quitter le jeu"],
+["fix","Le camping-car du tuto réapparaissait après un rechargement"]]],
+["0.40.1","Terrain d'essai",[
+["add","Partie « Terrain d'essai » avec argent illimité et une appli Tests, réservée aux essais"]]],
+["0.40.0","Schedule (almost) 2",[
+["add","RV : un vrai intérieur derrière la porte de la caravane, bien plus grand dedans que dehors. On y construit pots, tables de mixage et rangements ; il suit la caravane partout, et les rivaux peuvent forcer la porte"],
+["add","12 armes à feu chez l'armurier : Aigle du Désert, Chuchoteur silencieux, Ouzi, MP Cinq, Carabine de Mamie, Tonton, Brigadier, Kalach, M-Quatre, Escar Lourd, Grosse Bertha et Lance-patates"],
+["add","5 armes de mêlée : katana, batte cloutée, clé anglaise, baguette rassie et thon de combat"],
+["add","10 drogues à créer à la table de mixage avec 9 nouveaux ingrédients, et un carnet de recettes dans l'appli Matériel"],
+["add","15 effets : turbo, ressorts, plume, cuirassé, invisible, œil de lynx, monde à l'envers, grosse tête, gaz propulseurs…"],
+["add","Seringue : on la remplit avec un produit et on la plante dans le dos d'un joueur ou d'un habitant, qui subit tous les effets"],
+["add","Jetpack artisanal et son kérosène"],
+["add","7 véhicules : Taco-mobile, Limousine Jacuzzi, Le Monstre, Le Coffre-fort, Fusée 3000, Canapé de course et Baignoire Turbo"],
+["add","6 dealers de rue, un par quartier (12 dealers en tout) : on leur confie la marchandise, l'argent tombe au coffre, et les rivaux peuvent les dépouiller"],
+["add","Police : recherche à 3 étoiles, fusils à pompe à partir de 2, renforts réguliers à 3"],
+["add","Événements de ville : pluie de billets, gravité lunaire, grève de la police, heure heureuse, chasse à l'homme, café trop fort, melonite aiguë"],
+["add","Statistiques de chaque joueur : K.O., morts, ventes par produit, argent, record d'étoiles, kilomètres"],
+["add","Téléphone : message à toute l'équipe, SOS avec position, appels manqués, mode silencieux"],
+["mod","Téléphone : 30 minutes de jeu de crédit, puis des forfaits payés par le compte en banque ; le talkie reste gratuit"],
+["mod","Nombre de dealers plafonné par équipe, pour éviter qu'une seule ne les prenne tous"],
+["mod","Armes du jeu moins chères et plus efficaces, voitures du jeu nettement plus rapides"],
+["fix","Les Benzies ne commandent plus une came qu'aucune équipe ne sait produire"],
+["del","XP personnelle après la nuit : seul le niveau de l'équipe compte"]]],
+["0.30.2","Voix et position partagée",[
+["fix","Voix, appels et talkie : on n'entendait rien, car un effet audio absent du jeu empêchait de créer le son de chaque joueur ; le mod calcule maintenant ses effets lui-même"],
+["fix","Voix : les morceaux trop gros étaient refusés par Steam"],
+["add","Pastille « aucun son capté » quand Steam ne reçoit rien du micro"],
+["fix","Position partagée : elle s'affiche sur la carte du téléphone, sur la boussole avec la distance, et en clair dans le décor"],
+["fix","Repères lointains (livraisons, planques, contrats) : le texte n'est plus minuscule"]]],
+["0.30.1","Correctif multijoueur",[
+["fix","Lobby : un clic sur « inviter » en créait deux d'un coup ; l'hôte et son ami pouvaient se retrouver dans deux lobbies différents (1/8 chez l'un, 2/8 chez l'autre)"],
+["fix","Multijoueur : le mod ne trouvait pas le numéro du lobby, donc ni l'hôte ni les autres joueurs ; équipes, voix, SMS et talkie ne pouvaient pas passer"]]],
+["0.30.0","Candidate alpha",[
+["fix","Multijoueur : l'état des équipes (membres, coffres, territoires, véhicules) était trop gros pour les messages du salon Steam et n'arrivait pas aux autres joueurs ; il passe maintenant par le canal direct, compressé"],
+["add","Versions différentes du mod : l'hôte et le joueur sont prévenus dès l'arrivée"],
+["mod","Un joueur qui arrive redemande l'état à l'hôte jusqu'à l'avoir reçu"],
+["mod","L'hôte regroupe ses envois au lieu d'en faire un à chaque changement"],
+["fix","Un joueur ne peut plus envoyer une action au nom d'un autre"],
+["fix","Une sauvegarde déplacée ou venue d'un autre PC garde son mode Factions"]]],
+["0.29.0","Équipement tactique",[
+["add","Fusil de précision (6 000 $, balles à 40 $) : lunette, très longue portée, une balle met à terre sans gilet ; toute la ville l'entend et la position du tireur s'affiche 6 s"],
+["add","Gilet pare-balles (500 $), casque (350 $) et lunettes thermiques (1 500 $) : de vrais vêtements à mettre dans l'onglet Character, visibles sur le personnage"],
+["add","Plaque balistique (120 $) pour réparer son gilet"],
+["add","Fumigène (60 $), qui bloque aussi la vision thermique, et grenade aveuglante (100 $) : tourner le dos protège"],
+["add","Leurre sonore (90 $) : imite des tirs de précision pour tromper les autres équipes"],
+["add","Jumelles (200 $) : regarder au loin et signaler un joueur à toute son équipe"],
+["add","Trousse de soin (80 $) : 60 PV en restant immobile 3 s"],
+["add","Charge de porte (600 $) : ouvre une base ennemie en 5 s, avec une explosion"],
+["add","À terre, on lâche son équipement tactique dans un sac que n'importe qui peut ramasser (désactivable)"],
+["add","Pastilles en bas à gauche : état du gilet, batterie des lunettes, balles restantes"],
+["fix","Le pilote d'un scooter suit l'inclinaison dans les virages au lieu de rester droit à côté de la selle"]]],
+["0.28.0","Quatre équipes et scooters stables",[
+["mod","Fini la création de clans : quatre équipes existent dès le début de la partie, on en choisit une et on la rejoint directement"],
+["add","Le premier arrivé devient chef et peut renommer l'équipe ; s'il part, un lieutenant ou un autre membre prend la suite"],
+["mod","Une équipe vide garde son coffre, son niveau, son nom et sa caravane au lieu d'être supprimée"],
+["add","Dix minutes d'attente avant de rejoindre une autre équipe après en avoir quitté une (réglable)"],
+["add","Un joueur exclu ne peut revenir que si le chef ou un lieutenant l'autorise"],
+["add","Un joueur dont la demande est refusée par l'hôte voit maintenant pourquoi"],
+["fix","Les scooters ne sautent plus : ils roulaient en cachette sur les roues et les ressorts d'une voiture ; ils ont maintenant leur propre conduite"],
+["fix","Les scooters montent les trottoirs en douceur et s'arrêtent contre un mur ou une machine au lieu de grimper dessus"],
+["fix","On n'apparaît plus sur le toit d'un bâtiment à côté de la caravane : le jeu cherche un endroit libre autour"],
+["mod","Scooters : fourches, bras de roue, phares et plaque bien reliés à la carrosserie"],
+["del","Demandes d'adhésion à accepter ou refuser"]]],
+["0.27.0","Scooters et vrais véhicules",[
+["add","Quatre scooters à deux places, créés de zéro : Pistache 50 (2 500 $), Rapido 125 (6 000 $), Maxi 300 (12 000 $) et Furia 560 (20 000 $), avec un ou deux emplacements de coffre ; achat dans l'appli Matériel"],
+["add","Pilote et passager assis sur le scooter : pieds posés, mains sur le guidon ; tu te vois conduire"],
+["add","Les scooters penchent dans les virages, le guidon tourne, les roues restent posées au sol"],
+["add","Expérimental : le passager peut sortir son arme et tirer (pas encore testé à deux joueurs)"],
+["mod","La caravane du clan est un véhicule à part entière, plus un habillage posé sur un véhicule du jeu"],
+["fix","Les véhicules du mod sont reconnus chez tous les joueurs : l'ancien habillage ne s'appliquait pas"],
+["fix","Le convoi blindé démarre enfin : il cherchait un véhicule qui n'existe pas dans le jeu"],
+["fix","Les livraisons devant le concessionnaire évitent les bacs, les trottoirs et les autres véhicules"],
+["fix","Un achat de véhicule qui échoue est remboursé"],
+["fix","« Pas de réseau » ne s'affiche plus en double ; le panneau du quartier ne cache plus l'icône des messages"]]],
+["0.25.0","Contrats par SMS et camping-car labo",[
+["mod","Contrats des Benzies : la commande arrive en vrai SMS dans l'appli Messages du jeu, avec deux réponses (« Marché conclu » / « Pas cette fois ») ; seul un chef ou un lieutenant peut accepter"],
+["add","Après l'accord, les Benzies envoient le lieu de dépôt et l'heure limite"],
+["add","Camping-car du tuto : il n'explose plus en mode Factions (réparé s'il l'était) et un clan peut l'acheter 20 000 $ avec son coffre, avec son vrai intérieur (pots, table de mixage)"],
+["fix","Les véhicules du clan (caravane et garage) apparaissent posés au sol devant le concessionnaire au lieu de tomber du ciel"],
+["mod","Une notification dit au clan où l'attend son nouveau véhicule"]]],
+["0.24.0","Caravane conduisible et nouvelle partie",[
+["mod","La caravane du clan devient un vrai véhicule, habillé en camping-car rétro (modèle Blender) : on la conduit et on la gare où on veut"],
+["add","Une caravane est donnée à chaque nouveau clan, devant le concessionnaire, sur un emplacement réservé (elles ne se chevauchent plus)"],
+["mod","On réapparaît à côté de la caravane, là où elle est garée"],
+["add","Écran « Nouvelle partie » : case « Mode Factions » qui passe l'intro (pas d'explosion de caravane) et active le mode dès le premier chargement"],
+["add","Objets d'épicerie aussi en vente au Gas-Mart Central"],
+["fix","Plus de plantage lié à l'ancienne caravane copiée du tuto (elle pouvait apparaître sur un toit)"],
+["del","Ancienne caravane fixe posée par l'hôte"]]],
+["0.23.0","Marché noir et gadgets en 3D",[
+["add","Huit nouveaux objets modélisés dans Blender, avec icônes et modèle 3D en main : talkie crypté, mouchard GPS, détecteur, micro espion, herse, cagoule, adrénaline, coffre blindé"],
+["add","Talkie crypté : seuls les membres de ton clan sur ton canal t'entendent"],
+["add","Mouchard GPS : collé sur un véhicule, tu suis sa position pendant 20 min"],
+["add","Détecteur : bipe près d'un brouilleur, scanner, mouchard, micro ou herse ennemis ; il permet de retirer mouchards et micros"],
+["add","Micro espion : caché dans une propriété rivale, il dit qui entre et qui sort pendant 30 min"],
+["add","Herse : crève les pneus, le véhicule ne dépasse plus 25 km/h pendant 3 min ; elle arrête aussi le convoi blindé"],
+["add","Cagoule : ton nom et ton clan disparaissent au-dessus de ta tête"],
+["add","Adrénaline : à terre, maintenir E pour se relever seul"],
+["add","Coffre blindé : posé dans une propriété du clan, on y range du liquide ; un rival doit le forcer 30 s pour le vider"],
+["add","Scanner d'écoute en vrai objet : en main, clic gauche pour le poser"],
+["mod","Magasins : talkie et burner à l'épicerie (Gas-Mart) ; brouilleur et gadgets au marché noir (Oscar's Store), verrouillés au niveau 3 ou 4 du clan"],
+["mod","Burner en vrai objet d'inventaire, avec son modèle 3D"],
+["del","Achats du brouilleur, du burner et du scanner depuis l'appli Matériel (le talkie y reste achetable)"]]],
+["0.22.0","Premiers modèles 3D",[
+["add","Modèles 3D faits dans Blender : talkie, brouilleur, burner, scanner d'écoute, sac de planque"],
+["add","Icônes d'objets rendues depuis les modèles 3D"],
+["mod","En main, le talkie et le brouilleur ont leur vrai modèle (plus la lampe torche)"],
+["mod","Brouilleur posé, scanners et planques visibles dans le monde avec leur modèle 3D"]]],
+["0.21.1","Micro du talkie",[
+["fix","La pastille « Tu parles » s'affiche aussi quand on parle au talkie"]]],
+["0.21.0","Diplomatie, contrats, convois",[
+["add","HUD du jeu : pastilles en bas à gauche pour le micro, le talkie et l'absence de réseau"],
+["add","Pings, planques, livraisons, convoi et dépôt Benzies affichés avec les étiquettes du jeu dans le monde"],
+["add","Journal du clan (onglet Journal) et bilan à chaque nouvelle semaine de jeu"],
+["add","Hôpital payant : 300 $ en liquide à chaque réapparition après la mort (réglable)"],
+["add","Zones sans réseau : dans les égouts, plus de SMS, d'appel ni de talkie"],
+["add","Trêves (30 min) et alliances entre clans : portes ouvertes, pas de vol de terrain, hommes de main pacifiques"],
+["add","Trahison : mettre à terre un membre d'un clan en paix, ou rompre le pacte, coûte 2 000 $ au coffre et c'est annoncé à tous"],
+["add","Guerres à heure fixe : les quartiers ne changent de mains qu'entre 18:00 et 23:59 (heure du jeu), avec annonce"],
+["add","Contrats des Benzies : une commande toutes les 15 à 25 min, prise par un chef, livrée au dépôt du cartel ; paiement au coffre et XP, amende si raté"],
+["add","Écoutes téléphoniques : un scanner posé capte les SMS et appels à 60 m ; un burner protège"],
+["add","Talkie et brouilleur en vrais objets d'inventaire, vendus à la quincaillerie ; brouilleur en main + clic gauche pour le poser"],
+["add","Convois en mouvement : fourgon blindé conduit par l'IA avec 6 000 $ à bord ; on le bloque pour l'arrêter, puis on force la serrure"],
+["add","Mélanges et recettes par niveau de clan : méth au niveau 2, champignons au 3, coke au 4"],
+["mod","Invites « E » : il faut regarder l'objet (brouilleur, planque, porte, joueur à terre), et l'invite s'affiche dessus"]]],
+["0.20.2","Lobby",[
+["fix","Le titre du lobby affiche la vraie limite : « Lobby (x/8) »"]]],
+["0.20.1","Applis lisibles",[
+["fix","Formes en ovale et bloc géant dans les applis : le mod dessine ses propres coins arrondis"],
+["mod","Texte, boutons et lignes environ 40 % plus grands, bien lisibles sur le téléphone"],
+["mod","Faction et Joueurs : contenu dans la colonne large, onglets et contacts dans la colonne étroite"]]],
+["0.20.0","Interfaces natives, bases à acheter",[
+["add","Applis Joueurs, Faction et Matériel refaites dans l'interface du téléphone du jeu : blocs arrondis, chiffres clés, boutons qui s'éclairent au survol, défilement à la molette, ouverture en fondu"],
+["add","Appli Joueurs façon Messages : contacts à gauche, bulles de SMS à droite, Entrée pour envoyer"],
+["add","Appli Faction : menu des onglets à gauche, contenu à droite (membres, demandes, coffre, réseau, garage, dealers, quartiers, bases)"],
+["add","Les messages du mod arrivent comme les notifications du jeu, avec le son"],
+["add","Relever, forcer, fouiller, détruire, récupérer : vraie invite « [E] … » du jeu avec sa jauge circulaire"],
+["add","Appel en cours affiché en haut de l'écran, comme les textes du jeu"],
+["add","Écran du lobby : les joueurs 5 à 8 apparaissent sur une seconde rangée"],
+["add","Bases à acheter : une propriété achetée revient au clan de l'acheteur, pour de bon, et plus personne ne peut l'acheter"],
+["add","La première propriété du clan devient sa base principale ; le chef ou un lieutenant peut en choisir une autre"],
+["mod","On apparaît à la caravane du clan (arrivée et réapparition), posée automatiquement en quartier populaire, loin des autres"],
+["mod","Panneau du quartier en haut à gauche refait au style du HUD du jeu, il s'illumine à la couleur du clan quand on entre"],
+["mod","Acheteur reconnu s'il est à côté de l'agent immobilier, de Ming ou de la propriété ; sinon le joueur de clan le plus proche"],
+["del","Bases offertes et choix des bases par l'hôte (flèches ◀ ▶)"]]],
+["0.19.0","Débauchage et indics",[
+["add","Débaucher le dealer d'un rival : offre à 2 500 $ + 150 $ par client, il passe chez vous avec ses clients ; 30 min avant de pouvoir changer à nouveau de camp"],
+["add","Indics : un quartier surveillé 20 min, SMS anonyme quand un rival y passe ou y vend"],
+["add","Attribution automatique d'une base et d'une caravane par clan (remplacée en 0.20 par l'achat)"]]],
+["0.18.0","Anti-triche et dealers itinérants",[
+["fix","Duplication : l'état du mod est maintenant enregistré avec la sauvegarde du jeu et relu au chargement (avant, quitter sans sauvegarder gardait les gains)"],
+["mod","Talkie, brouilleurs et burners sont tenus par l'hôte (plus de fichiers locaux modifiables)"],
+["add","Après chaque vente : la barre d'influence du jeu s'affiche, et la vente fait reculer le clan qui tient le quartier"],
+["mod","Fidélité des clients jusqu'à 150 % selon l'addiction ; un client accro rapporte ×1,5 au racket et se détourne plus difficilement"],
+["mod","Les 6 dealers du jeu deviennent itinérants : recrutables par n'importe quel clan, clients de tous les quartiers"],
+["add","Caravane de clan (copie de la caravane du tuto) posée par l'hôte, point d'apparition prioritaire"]]],
+["0.17.0","Benzies et hommes de main",[
+["fix","Icônes des applis : carré arrondi à la couleur de l'appli et pictogramme blanc (avant, fonds manquants)"],
+["mod","Benzies en force neutre : toujours hostiles, mais leurs embuscades ne visent que le clan qui tient le quartier ; abattre un de leurs dealers rapporte 1 000 $, de l'influence et de l'XP"],
+["add","Hommes de main : gardes du cartel engagés 2 000 $ pour 30 min, 2 par clan, ils gardent la base et attaquent les rivaux à moins de 20 m"],
+["add","Checklist de test fournie avec le mod"]]],
+["0.16.0","Premier écran natif",[
+["add","Pictogrammes sur les icônes d'applis"],
+["add","Appli Classement dans l'interface du jeu (polices, couleurs, défilement de l'appli Products)"]]],
+["0.15.0","Qualité, niveaux et fournisseurs",[
+["add","La qualité de la came compte : bonne came = plus de fidélité et d'XP, mauvaise came = les clients fuient, même les tiens"],
+["add","Niveau de clan (XP : ventes, quartiers, mises à terre, butin)"],
+["add","Arbre des fournisseurs : Albert (niv. 1), Shirley (2), Phil (3), Salvador (4) ; boutique fermée sans le niveau"],
+["add","Vol à la tire raté = client hostile au clan tant que la rancune dure"],
+["mod","Les ventes des dealers PNJ comptent pour leur clan"]]],
+["0.14.0","Guerre de clientèle",[
+["add","Fidélité par client : +20 quand ton clan lui vend, −25 quand un rival lui vend ; à zéro il change de camp et quitte le dealer du clan perdant"],
+["add","+20 $ par client fidèle à chaque racket ; onglet Dealers avec tes clients par quartier"]]],
+["0.13.0","Police",[
+["add","Chaleur policière par clan (mises à terre, tags, ventes en quartier riche)"],
+["add","Intensité policière, barrages dans les quartiers d'un clan chaud, descentes au-delà de 80 de chaleur"],
+["add","Canal 0 du talkie = fréquence police, avec les alertes des poursuites"],
+["add","Balance anonyme à 500 $ depuis l'appli Joueurs"]]],
+["0.12.0","Monde débloqué",[
+["add","Fournisseurs, objets à rang et dark market débloqués en mode Factions"],
+["add","Dealers de clan : ventes → coffre ; K.O. ou tué = hors service 10 min"],
+["add","Guerre des tags : taguer chez un rival lui retire la moitié de ses points"],
+["add","Propriétés achetées = propriétés du clan, portes verrouillées et forçables"],
+["add","Vendre à un client donne de l'influence dans son quartier"]]],
+["0.11.1","Quartiers aux couleurs des clans",[
+["mod","Onglets de quartier de l'appli Contacts aux couleurs du clan qui les tient ; barre = clan dominant"]]],
+["0.11.0","Coffre et garage",[
+["add","Coffre de clan : racket → coffre, part gardée sur tes gains (70 % par défaut), salaires par rang toutes les 10 min"],
+["add","Garage : véhicule de clan payé par le coffre, accès par rang, remise en état 3 000 $"],
+["add","Barre et popup d'influence du jeu = influence des clans"],
+["del","Activités des Benzies en mode Factions (vaincus, influence à zéro) — remplacé en 0.17 par la force neutre"]]],
+["0.10.1","Applis visibles",[
+["fix","Applis invisibles : une fonction de dessin absente du jeu remplacée"],
+["fix","Souris bloquée après avoir fermé une appli"],
+["fix","Écran de mort bloqué après une mise à terre (chute en ragdoll retirée, on s'accroupit à la place)"],
+["fix","À terre, on ne peut plus tirer ni ramasser son cash"],
+["mod","Bouton d'accueil du téléphone = retour ; Faction, Matériel, Classement en paysage"]]],
+["0.10.0","Tout dans le téléphone",[
+["add","Applis Joueurs, Faction (onglets), Matériel, Classement dans le téléphone du jeu"],
+["mod","Actions maintenues sur les touches du jeu : E (relever, forcer, détruire, récupérer), R (fouiller)"],
+["del","Touches F5 à F8 (menus du mod) ; relève sur G remplacée par E"]]],
+["0.9.0","Rangs et coups bas",[
+["add","Rangs : Chef, Lieutenant, Membre"],
+["add","Classement des clans"],
+["add","Fouiller le téléphone d'un joueur à terre ; burner = rien à lire"],
+["add","Planques de cash (dépôts morts)"]]],
+["0.8.0","Monde ouvert",[
+["add","Tous les quartiers et clients débloqués en mode Factions"],
+["mod","Prix calés sur la fin de jeu ; quartiers riches à 100 %, populaires à 70 %"],
+["add","Bases d'équipe avec réapparition et portes verrouillées, forçables 10 s (offertes jusqu'en 0.19)"],
+["add","Cash de départ identique pour tous ; équilibrage dans un fichier, valeurs de l'hôte"]]],
+["0.7.0","Territoires vivants",[
+["add","Graffitis = points de territoire ; revenus des quartiers partagés entre membres"],
+["add","Verrouillage des véhicules (L au volant), forçable en 8 s"],
+["add","Fourgon blindé en livraison spéciale"],
+["add","Quartier actuel affiché en permanence en haut à gauche"]]],
+["0.6.0","Mode Factions",[
+["add","Mode Factions activé par l'hôte, par sauvegarde : histoire annulée, carte ouverte"],
+["add","Territoires par quartier (présence, prise à 30 points et 10 d'avance, érosion)"],
+["add","Blanchiment sous tension : il faut rester dans le commerce"]]],
+["0.1 – 0.5","Le socle",[
+["add","Lobby jusqu'à 8 joueurs"],
+["add","Factions : créer, rejoindre, quitter, tag coloré au-dessus des joueurs"],
+["add","Téléphone : SMS, messages rapides, ping de position 60 s, appels avec sonnerie"],
+["add","Voix Steam : proximité (V), chuchoter (Alt+V), appels avec son filtré"],
+["add","Mise à terre au lieu de la mort : 45 s pour être relevé, cash au sol, achevé au-delà de 40 dégâts"],
+["add","Talkie (B) : canaux 1 à 99, portée 300 m, grésillement, perdu à la mort"],
+["add","Livraisons spéciales, brouilleur (coupe le réseau 40 m), primes anonymes"],
+["del","Positions des autres joueurs sur la carte"],
+["fix","Plantage au menu dû au passage à 8 joueurs"]]]
+];
+const counts=v=>{const c={add:0,mod:0,fix:0,del:0};v[2].forEach(e=>c[e[0]]++);return c};
+const all=V.flatMap(v=>v[2]);
+const tot={add:0,mod:0,fix:0,del:0};all.forEach(e=>tot[e[0]]++);
+const kpis=document.getElementById("kpis");
+kpis.innerHTML=[[V.length,"versions"],[tot.add,"ajouts"],[tot.mod,"modifications"],[tot.fix,"corrections"],[tot.del,"suppressions"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+const id=v=>"v"+v[0].replace(/[^0-9]+/g,"-");
+const chron=[...V].reverse();
+const max=Math.max(...V.map(v=>v[2].length));
+const cols=document.getElementById("cols"),ticks=document.getElementById("ticks");
+cols.innerHTML=chron.map(v=>{const c=counts(v);const seg=["add","mod","fix","del"].filter(k=>c[k]).map(k=>`<i style="height:${c[k]/max*100}%;background:var(--${k})"></i>`).join("");return `<div class="col" tabindex="0" role="link" data-go="${id(v)}" title="v${v[0]} : ${v[2].length} changements">${seg}</div>`}).join("");
+const drawTicks=()=>{const narrow=cols.clientWidth<520;ticks.innerHTML=chron.map((v,i)=>`<span>${!narrow||i%3===0||i===chron.length-1?v[0].split(" ")[0].replace(/\.0$/,""):""}</span>`).join("")};
+const ro=new ResizeObserver(drawTicks);ro.observe(cols);
+document.getElementById("legend").innerHTML=Object.keys(T).map(k=>`<span><b style="background:var(--${k})"></b>${T[k]}</span>`).join("");
+const go=e=>{const c=e.target.closest(".col");if(c)document.getElementById(c.dataset.go)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+cols.addEventListener("click",go);
+cols.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
+let filt="all",q="";
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const keep=e=>(filt==="all"||e[0]===filt)&&(!q||e[1].toLowerCase().includes(q));
+const list=document.getElementById("list"),count=document.getElementById("count");
+const render=()=>{let n=0;const html=V.map((v,i)=>{const items=v[2].filter(keep);n+=items.length;if(!items.length)return"";return `<article class="ver" id="${id(v)}"><header><h3>v${esc(v[0])}</h3><span class="tag">${esc(v[1])}</span>${i===0?'<span class="now">actuelle</span>':""}</header><ul>${items.map(e=>`<li><span class="t ${e[0]}">${T[e[0]]}</span><span>${esc(e[1])}</span></li>`).join("")}</ul></article>`}).join("");list.innerHTML=html||'<p class="empty">Rien ne correspond. Essaie un autre mot.</p>';count.textContent=`${n} changement${n>1?"s":""} affiché${n>1?"s":""}`};
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+const copyBtn=document.getElementById("copy");
+copyBtn.addEventListener("click",async()=>{const txt="**Schedule Factions — changelog**\n"+V.map(v=>{const it=v[2].filter(keep);return it.length?`\n**v${v[0]}** — ${v[1]}\n`+it.map(e=>`- [${T[e[0]]}] ${e[1]}`).join("\n"):""}).join("\n");try{await navigator.clipboard.writeText(txt);copyBtn.textContent="Copié !"}catch(err){copyBtn.textContent="Copie refusée"}setTimeout(()=>copyBtn.textContent="Copier en texte",1800)});
+render();
+}
+</script>
+</body>
+</html>

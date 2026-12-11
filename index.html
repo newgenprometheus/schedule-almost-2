@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schedule (almost) 2 — le mod gratuit pour Schedule I</title>
+<meta name="description" content="Mod multijoueur gratuit pour Schedule I : jusqu'à 8 joueurs, quatre équipes rivales, un thon de combat et un camion taco. Téléchargement libre.">
+<meta property="og:title" content="Schedule (almost) 2 : tout est à 0 €">
+<meta property="og:description" content="Jusqu'à 8 joueurs, quatre équipes rivales, un thon de combat et un camion taco.">
+<meta property="og:image" content="https://newgenprometheus.github.io/schedule-almost-2/img/partage.png">
+<meta property="og:url" content="https://newgenprometheus.github.io/schedule-almost-2/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd500">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&family=Bowlby+One&display=swap">
+<style>
+/* Un prospectus de supermarché : jaune plein, étiquettes rouges, prix énormes. Tout est à 0 €. */
+:root{--jaune:#ffd500;--rouge:#e1061b;--bleu:#0b2fb8;--encre:#15131a;--blanc:#fff;--titre:"Bowlby One",Impact,sans-serif;--texte:"Archivo",sans-serif;--bord:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--jaune);color:var(--encre);font:500 18px/1.45 var(--texte);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}img{display:block;max-width:100%;height:auto}a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1;text-wrap:balance}
+:focus-visible{outline:4px solid var(--bleu);outline-offset:3px}
+
+.une{position:relative;padding:28px var(--bord) 0;overflow:clip;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:24px}
+.une h1{font-size:clamp(54px,9.2vw,150px);letter-spacing:-.02em;line-height:.86;color:var(--rouge)}
+.une h1 span{display:block}.une h1 .suite{display:flex;align-items:center;gap:.14em;font-size:1.25em;margin-top:.06em}.une h1 i{font-style:normal;font-size:.42em;line-height:1;color:var(--encre);rotate:-5deg;letter-spacing:0}
+.une .quoi{font-size:clamp(19px,1.7vw,25px);line-height:1.35;max-width:29em;margin:26px 0 28px;font-weight:600}
+.prendre{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.gros{display:inline-flex;align-items:center;min-height:76px;padding:12px 34px;background:var(--rouge);color:#fff;font:400 clamp(21px,2vw,29px)/1.05 var(--titre);text-decoration:none;border-radius:10px;box-shadow:0 8px 0 #8d0010;transition:transform .12s,box-shadow .12s}
+.gros:hover{transform:translateY(3px);box-shadow:0 5px 0 #8d0010}.gros:active{transform:translateY(8px);box-shadow:none}
+.lien{font:700 17px var(--texte);background:none;border:0;padding:14px 4px;min-height:48px;color:var(--encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.fiche{margin:22px 0 44px;font-size:16px;font-weight:600}
+.scene{position:relative;align-self:stretch;min-height:420px}
+.scene .taco{position:absolute;width:118%;max-width:none;left:-4%;bottom:5%;animation:arrive 1s cubic-bezier(.2,.9,.25,1.08) both .1s}
+.prix{position:absolute;right:2%;top:5%;width:clamp(170px,19vw,290px);aspect-ratio:1;display:grid;place-content:center;text-align:center;color:#fff;rotate:9deg;animation:colle .4s cubic-bezier(.2,1.6,.4,1) both .85s}
+.prix svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--bleu)}
+.prix b,.prix span{position:relative}.prix b{font:400 clamp(66px,7.6vw,116px)/.9 var(--titre);white-space:nowrap}.prix span{font-weight:800;font-size:clamp(15px,1.3vw,20px)}
+@keyframes arrive{from{transform:translateX(90vw) rotate(-3deg)}}
+@keyframes colle{from{opacity:0;scale:2.2}}
+
+.rayon{background:var(--blanc);padding:clamp(48px,7vw,100px) var(--bord)}
+.rayon>h2{font-size:clamp(34px,5.4vw,82px);max-width:14em;margin-bottom:clamp(26px,4vw,54px)}
+.grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.promo{position:relative;grid-column:span 4;min-height:340px;background:var(--jaune);border-radius:8px;padding:22px 22px 20px;display:flex;flex-direction:column;overflow:clip}
+.promo h3{font-size:clamp(23px,2.1vw,32px)}.promo p{margin-top:8px;max-width:25em;font-size:17px;line-height:1.35}
+.promo .objet{flex:1;display:grid;place-items:center;min-height:170px;margin:12px 0}
+.promo .objet img{max-height:230px;width:auto;max-width:100%;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.promo:hover .objet img{transform:rotate(-5deg) scale(1.07)}
+.etiq{align-self:flex-start;margin-top:auto;background:var(--rouge);color:#fff;font:400 clamp(24px,2.3vw,34px)/1 var(--titre);padding:9px 14px 10px;border-radius:5px;rotate:-2deg;white-space:nowrap}
+.l{grid-column:span 8}.m{grid-column:span 6}
+.bleu{background:var(--bleu);color:#fff}.rouge{background:var(--rouge);color:#fff}.rouge .etiq{background:var(--jaune);color:var(--encre)}.gris{background:#e9e9ef}
+.couche .objet{overflow:visible}.couche .objet img{rotate:78deg;max-height:none;height:clamp(290px,44vw,620px);margin:-240px 0 -190px}
+.mention{margin-top:20px;font-size:16px;color:#4b4855}
+
+.rv{position:relative;color:#fff;background:var(--encre)}
+.rv img{width:100%;min-height:480px;max-height:86vh;object-fit:cover}
+.rv div{position:absolute;left:var(--bord);bottom:clamp(20px,4vw,56px);max-width:min(560px,calc(100% - 2*var(--bord)));background:var(--rouge);padding:24px 26px 26px;border-radius:8px}
+.rv h2{font-size:clamp(28px,3.5vw,50px)}.rv p{margin-top:12px}
+
+.jeu{padding:clamp(48px,7vw,100px) var(--bord);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.jeu h2{font-size:clamp(34px,4.7vw,70px)}
+.jeu dl{border-top:4px solid var(--encre)}.jeu dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 22px;padding:15px 0;border-bottom:2px solid var(--encre)}
+.jeu dt{font-weight:800;font-size:20px;line-height:1.25}
+
+.notice{background:var(--bleu);color:#fff;padding:clamp(48px,7vw,100px) var(--bord)}
+.notice h2{font-size:clamp(34px,5vw,76px);margin-bottom:38px}
+.notice ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px);counter-reset:n}
+.notice li{counter-increment:n}.notice li::before{content:counter(n);display:block;font:400 clamp(76px,9vw,140px)/.85 var(--titre);color:var(--jaune);margin-bottom:16px}
+.notice h3{font-size:24px;line-height:1.1;margin-bottom:8px}
+.notice .fin{margin-top:46px;display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+.notice .gros{background:var(--jaune);color:var(--encre);box-shadow:0 8px 0 #a98d00}.notice .gros:hover{box-shadow:0 5px 0 #a98d00}.notice .gros:active{box-shadow:none}
+.notice .fin p{max-width:34em}.notice :focus-visible{outline-color:var(--jaune)}
+
+.savoir{background:#fff;padding:clamp(44px,6vw,84px) var(--bord)}
+.savoir h2{font-size:clamp(28px,3.4vw,48px);margin-bottom:22px}
+.savoir ul{padding:0;list-style:none;columns:2;column-gap:clamp(28px,5vw,80px);max-width:1180px}.savoir li{break-inside:avoid;margin-bottom:18px}
+.savoir footer{margin-top:34px;padding-top:18px;border-top:2px solid var(--encre);font-size:15px;max-width:72em;color:#3c3945}
+
+@media(max-width:900px){
+ .une{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.une h1{font-size:clamp(50px,16.5vw,120px)}
+ .scene{min-height:0;height:74vw;max-height:520px}.scene .taco{width:104%;left:-2%;bottom:3%}.fiche{margin-bottom:8px}.prix{top:-4%;right:0;width:clamp(128px,32vw,220px)}.prix b{font-size:clamp(48px,12.5vw,90px)}
+ .promo,.m{grid-column:span 6}.l{grid-column:span 12}.jeu,.notice ol{grid-template-columns:minmax(0,1fr)}.savoir ul{columns:1}
+ .notice li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 16px}.notice li::before{grid-row:span 2;font-size:84px;margin:0}}
+@media(max-width:580px){.promo,.m,.l{grid-column:span 12;min-height:0}.gros{width:100%;justify-content:center;text-align:center;padding:12px 16px}.jeu dl div{grid-template-columns:minmax(0,1fr)}.couche .objet{min-height:170px}.couche .objet img{height:300px;margin:-80px 0}.rv img{min-height:560px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="une">
+  <div>
+    <h1><span>Schedule</span><span class="suite"><i>(almost)</i> 2</span></h1>
+    <p class="quoi">Le mod multijoueur de Schedule I. Jusqu'à 8 joueurs, quatre équipes, une seule ville, et du matériel que personne n'aurait dû mettre en vente.</p>
+    <div class="prendre">
+      <a class="gros" href="https://github.com/newgenprometheus/schedule-almost-2/releases/latest/download/Schedule-almost-2.zip">Télécharger le mod</a>
+      <button class="lien" id="copier" type="button">Copier le lien pour un pote</button>
+    </div>
+    <p class="fiche">Version 0.40.2 alpha, 11 décembre 2026. Windows, 28 Mo. Il faut Schedule I sur Steam.</p>
+  </div>
+  <div class="scene">
+    <img class="taco" src="img/taco.webp" width="1100" height="622" alt="La Taco-mobile, une camionnette avec un taco géant à l'arrière" fetchpriority="high">
+    <p class="prix"><svg viewBox="0 0 200 200" aria-hidden="true"><path id="eclat"/></svg><b>0 €</b><span>tout compris</span></p>
+  </div>
+</section>
+
+<section class="rayon">
+  <h2>Les bonnes affaires de la ville</h2>
+  <div class="grille">
+    <article class="promo l couche bleu"><h3>Thon de combat</h3><p>Presque pas de dégâts. La personne giflée décolle, et tout le monde filme.</p><div class="objet"><img loading="lazy" src="img/thon.webp" alt="Un thon surgelé tenu comme une batte"></div><span class="etiq">120 $</span></article>
+    <article class="promo"><h3>Jetpack artisanal</h3><p>Boit du kérosène comme un camion. Aucune garantie.</p><div class="objet"><img loading="lazy" src="img/jetpack.webp" alt="Jetpack fait de deux extincteurs rouges"></div><span class="etiq">25 000 $</span></article>
+    <article class="promo gris"><h3>Baignoire Turbo</h3><p>Eau chaude, mousse, canard. Deux places.</p><div class="objet"><img loading="lazy" src="img/scooter_baignoire.webp" alt="Baignoire à roulettes avec un canard jaune"></div><span class="etiq">7 000 $</span></article>
+    <article class="promo"><h3>Canapé de course</h3><p>Velours et double échappement. Le confort avant tout.</p><div class="objet"><img loading="lazy" src="img/scooter_canape.webp" alt="Canapé rouge monté sur quatre roues"></div><span class="etiq">8 000 $</span></article>
+    <article class="promo rouge"><h3>Seringue</h3><p>Remplis-la avec ta came, puis plante-la dans un dos. Il subit tous les effets.</p><div class="objet"><img loading="lazy" src="img/seringue.webp" alt="Grande seringue bleue"></div><span class="etiq">90 $</span></article>
+    <article class="promo m"><h3>Lance-patates</h3><p>Peu de dégâts, mais la cible part visiter le quartier d'à côté.</p><div class="objet"><img loading="lazy" src="img/patates.webp" alt="Lance-patates blanc chargé d'une pomme de terre"></div><span class="etiq">900 $</span></article>
+    <article class="promo m gris"><h3>Limousine Jacuzzi</h3><p>Huit mètres de rose, jacuzzi et canard compris.</p><div class="objet"><img loading="lazy" src="img/limousine.webp" alt="Limousine rose avec un jacuzzi sur le toit"></div><span class="etiq">45 000 $</span></article>
+  </div>
+  <p class="mention">Prix en dollars du jeu. En vrai, tout est gratuit.</p>
+</section>
+
+<section class="rv">
+  <img loading="lazy" src="img/rv.webp" width="1400" height="612" alt="Intérieur orange du camping-car, avec une table de mixage au milieu">
+  <div><h2>Votre labo roule</h2><p>Chaque équipe a son camping-car, bien plus grand dedans que dehors. Vous y posez pots et tables de mixage, vous le garez où vous voulez. Les rivaux peuvent forcer la porte.</p></div>
+</section>
+
+<section class="jeu">
+  <h2>Ce qui change dans le jeu</h2>
+  <dl>
+    <div><dt>Quatre équipes</dt><dd>Un coffre commun, des quartiers à prendre, des trêves à trahir.</dd></div>
+    <div><dt>17 nouvelles armes</dt><dd>De la Kalach au katana, en passant par la baguette rassie.</dd></div>
+    <div><dt>10 drogues, 15 effets</dt><dd>Courir trop vite, voler comme une plume, voir le monde à l'envers.</dd></div>
+    <div><dt>12 dealers</dt><dd>Deux par quartier. Le nombre par équipe est limité, les rivaux peuvent les dépouiller.</dd></div>
+    <div><dt>Police à 3 étoiles</dt><dd>À la deuxième, les fusils à pompe sortent.</dd></div>
+    <div><dt>Voix et téléphone</dt><dd>On entend ses voisins, on appelle ses potes, on espionne les talkies.</dd></div>
+    <div><dt>Événements de ville</dt><dd>Pluie de billets, gravité lunaire, grève de la police.</dd></div>
+  </dl>
+</section>
+
+<section class="notice" id="installer">
+  <h2>Installé en deux minutes</h2>
+  <ol>
+    <li><h3>Ouvre le dossier du jeu</h3><p>Dans Steam : clic droit sur Schedule I, Gérer, Parcourir les fichiers locaux.</p></li>
+    <li><h3>Glisse tout dedans</h3><p>Ouvre le zip et copie tout son contenu à côté de « Schedule I.exe ». Remplace les fichiers si Windows le demande.</p></li>
+    <li><h3>Lance depuis Steam</h3><p>La première fois, une fenêtre noire travaille 2 à 5 minutes. C'est normal, ne clique pas dedans.</p></li>
+  </ol>
+  <div class="fin"><a class="gros" href="https://github.com/newgenprometheus/schedule-almost-2/releases/latest/download/Schedule-almost-2.zip">Télécharger la 0.40.2</a><p>À plusieurs, tout le monde installe la même version. Pour mettre à jour, recommence avec le nouveau zip.</p></div>
+</section>
+
+<section class="savoir">
+  <h2>À savoir avant de jouer</h2>
+  <ul>
+    <li>C'est une version alpha : il reste des bugs, surtout à plusieurs.</li>
+    <li>Le mode Factions se choisit en créant une partie. Tes parties normales restent normales.</li>
+    <li>Pour désinstaller, supprime le fichier « version.dll » dans le dossier du jeu.</li>
+    <li>Tout l'historique est dans la <a href="changelog.html">liste des changements</a>.</li>
+  </ul>
+  <footer>Mod non officiel et gratuit, sans lien avec TVGS, l'éditeur de Schedule I. Il faut posséder le jeu sur Steam. Le zip contient MelonLoader (licence Apache 2.0). Pictogrammes des applis : game-icons.net (Delapouite, Lorc), CC BY 3.0.</footer>
+</section>
+</main>
+<script>
+{let d="";for(let i=0;i<36;i++){const r=i%2?82:99,a=i*Math.PI/18;d+=(i?"L":"M")+(100+r*Math.cos(a)).toFixed(1)+" "+(100+r*Math.sin(a)).toFixed(1)}document.getElementById("eclat").setAttribute("d",d+"Z")}
+{const b=document.getElementById("copier"),t=b.textContent;b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("https://newgenprometheus.github.io/schedule-almost-2/");b.textContent="Lien copié"}catch{b.textContent="https://newgenprometheus.github.io/schedule-almost-2/"}setTimeout(()=>b.textContent=t,2500)})}
+</script>
+</body>
+</html>
